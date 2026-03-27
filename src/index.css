@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-nm-bg: #e0e5ec;
+  --color-nm-ink: #2d3436;
+  --color-nm-muted: #636e72;
+  --color-nm-accent: #6c63ff;
+  
+  --shadow-nm-flat: 9px 9px 16px rgba(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5);
+  --shadow-nm-sm: 4px 4px 8px rgba(163, 177, 198, 0.6), -4px -4px 8px rgba(255, 255, 255, 0.5);
+  --shadow-nm-hover: 12px 12px 20px rgba(163, 177, 198, 0.7), -12px -12px 20px rgba(255, 255, 255, 0.6);
+  --shadow-nm-inset: inset 6px 6px 12px rgba(163, 177, 198, 0.6), inset -6px -6px 12px rgba(255, 255, 255, 0.5);
+  --shadow-nm-deep-inset: inset 10px 10px 20px rgba(163, 177, 198, 0.6), inset -10px -10px 20px rgba(255, 255, 255, 0.5);
+  
+  --radius-xl: 12px;
+}
+
+@layer base {
+  body {
+    @apply bg-nm-bg text-nm-ink font-sans antialiased selection:bg-nm-accent selection:text-white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@utility animate-marquee {
+  animation: marquee 60s linear infinite;
+  width: max-content;
+  display: flex;
+  will-change: transform;
+}
+
+@utility animate-marquee-reverse {
+  animation: marquee-reverse 60s linear infinite;
+  width: max-content;
+  display: flex;
+  will-change: transform;
+}
+
+.marquee-container {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-paused .animate-marquee,
+.marquee-paused .animate-marquee-reverse {
+  animation-play-state: paused !important;
+}
+
+/* 聚焦效果：当某个水果被悬停或选中时，突出重点 */
+.marquee-container.has-hovered-fruit .fruit-card:not(:hover),
+.marquee-container.marquee-paused .fruit-card:not(.active-card) {
+  transform: scale(0.96);
+  opacity: 0.5;
+  filter: grayscale(0.5);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.active-card {
+  box-shadow: 0 0 0 2px var(--color-primary) !important;
+  transform: scale(1.05) !important;
+  z-index: 20;
+}
+
+.fruit-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
